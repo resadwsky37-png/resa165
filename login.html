@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login & Daftar - RasaFashionApp</title>
+    <style>
+        /* CSS tambahan khusus halaman ini */
+        .auth-container {
+            max-width: 450px;
+            margin: 40px auto;
+        }
+        .toggle-links {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .toggle-links a {
+            color: #1abc9c;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">👕 <strong>RasaFashionApp</strong></div>
+    </header>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="login.html">Login/Daftar</a>
+        <a href="transaksi.html">Transaksi</a>
+    </nav>
+
+    <main>
+        <div class="auth-container">
+            <div id="loginSection" class="card">
+                <h2 style="text-align:center; margin-bottom: 20px;">Masuk Akun</h2>
+                <form id="formLogin">
+                    <label>Email / Username</label>
+                    <input type="text" id="loginUser" placeholder="Masukkan email">
+                    <p id="errLoginUser" class="error-msg">Email harus diisi!</p>
+
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="••••••••">
+                    <p id="errLoginPass" class="error-msg">Password tidak boleh kosong!</p>
+
+                    <button type="button" onclick="validasiLogin()" class="btn" style="width:100%">Masuk</button>
+                </form>
+                <div class="toggle-links">
+                    <p>Belum punya akun? <a onclick="toggleAuth()">Daftar Sekarang</a></p>
+                </div>
+            </div>
+
+            <div id="registerSection" class="card hidden">
+                <h2 style="text-align:center; margin-bottom: 20px;">Buat Akun Baru</h2>
+                <form id="formRegister">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="regNama" placeholder="Nama Anda">
+                    <p id="errRegNama" class="error-msg">Nama tidak boleh kosong!</p>
+
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="email@contoh.com">
+                    <p id="errRegEmail" class="error-msg">Masukkan email yang valid!</p>
+
+                    <label>Password Baru</label>
+                    <input type="password" id="regPass" placeholder="Minimal 6 karakter">
+                    <p id="errRegPass" class="error-msg">Password minimal 6 karakter!</p>
+
+                    <button type="button" onclick="validasiDaftar()" class="btn" style="width:100%; background-color: #34495e;">Daftar</button>
+                </form>
+                <div class="toggle-links">
+                    <p>Sudah punya akun? <a onclick="toggleAuth()">Login di sini</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>&copy; 2026 FashionApp - Rasa Partner</footer>
+
+    <script>
+        // Fungsi untuk berpindah antara Login dan Daftar
+        function toggleAuth() {
+            const loginSec = document.getElementById('loginSection');
+            const regSec = document.getElementById('registerSection');
+            
+            loginSec.classList.toggle('hidden');
+            regSec.classList.toggle('hidden');
+        }
+
+        // Validasi JavaScript untuk Login
+        function validasiLogin() {
+            let user = document.getElementById('loginUser').value;
+            let pass = document.getElementById('loginPass').value;
+            let isValid = true;
+
+            document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+
+            if(user === "") { document.getElementById('errLoginUser').style.display = 'block'; isValid = false; }
+            if(pass === "") { document.getElementById('errLoginPass').style.display = 'block'; isValid = false; }
+
+            if(isValid) {
+                alert("Login Berhasil! Selamat datang.");
+                window.location.href = "beranda.html";
+            }
+        }
+
+        // Validasi JavaScript untuk Daftar
+        function validasiDaftar() {
+            let nama = document.getElementById('regNama').value;
+            let email = document.getElementById('regEmail').value;
+            let pass = document.getElementById('regPass').value;
+            let isValid = true;
+
+            document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+
+            if(nama === "") { document.getElementById('errRegNama').style.display = 'block'; isValid = false; }
+            if(!email.includes("@")) { document.getElementById('errRegEmail').style.display = 'block'; isValid = false; }
+            if(pass.length < 6) { document.getElementById('errRegPass').style.display = 'block'; isValid = false; }
+
+            if(isValid) {
+                alert("Akun Berhasil Dibuat! Silakan login.");
+                toggleAuth(); // Kembali ke halaman login
+            }
+        }
+    </script>
+</body>
+</html>

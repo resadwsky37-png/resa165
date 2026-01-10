@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Transaksi - RasaFashionApp</title>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="login.html">Login/Daftar</a>
+        <a href="transaksi.html">Transaksi</a>
+    </nav>
+    <main>
+        <div class="card">
+            <h2>Form Transaksi</h2>
+            <form id="formTransaksi">
+                <label>Nama Produk</label>
+                <input type="text" id="nama" placeholder="Contoh: Kemeja Flanel">
+                <p id="errNama" class="error-msg">Nama produk tidak boleh kosong!</p>
+
+                <label>Jumlah</label>
+                <input type="number" id="jumlah" placeholder="0">
+                <p id="errJumlah" class="error-msg">Jumlah harus diisi!</p>
+
+                <label>Kategori</label>
+                <select id="kategori">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="Atasan">Atasan</option>
+                    <option value="Bawahan">Bawahan</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                </select>
+                <p id="errKategori" class="error-msg">Pilih kategori!</p>
+
+                <button type="button" onclick="validasi()" class="btn">Simpan Transaksi</button>
+            </form>
+            <br>
+            <a href="Untitled-1.html" style="color: #2980b9;">Lihat Daftar Transaksi &raquo;</a>
+        </div>
+    </main>
+
+    <script>
+        function validasi() {
+            let nama = document.getElementById('nama').value;
+            let jumlah = document.getElementById('jumlah').value;
+            let kategori = document.getElementById('kategori').value;
+            let isValid = true;
+
+            // Reset Error
+            document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+
+            if(nama === "") { document.getElementById('errNama').style.display = 'block'; isValid = false; }
+            if(jumlah === "") { document.getElementById('errJumlah').style.display = 'block'; isValid = false; }
+            if(kategori === "") { document.getElementById('errKategori').style.display = 'block'; isValid = false; }
+
+            if(isValid) {
+                alert("Transaksi Berhasil Disimpan!");
+                // Di sini biasanya data dikirim ke database
+            }
+        }
+    </script>
+</body>
+</html>
